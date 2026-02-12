@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registrazione</title>
+    <link rel="stylesheet" href="CSS/register.css">
+  </head>
+  <body>
+    <form class="form" action="PHP/register.php" method="POST">
+      <p class="title">Registrazione</p>
+      <p class="message">Iscriviti per avere l'acceso completo.</p>
+      <div class="flex">
+        <label>
+          <input required="" placeholder="" type="text" class="input" name="nome"/>
+          <span>Nome</span>
+        </label>
+
+        <label>
+          <input required="" placeholder="" type="text" class="input" name="cognome" />
+          <span>Cognome</span>
+        </label>
+      </div>
+
+      <label>
+        <input required="" placeholder="" type="email" class="input" name="email" />
+        <span>Email</span>
+      </label>
+
+      <label>
+        <input required="" placeholder="" type="password" class="input" name="password" />
+        <span>Password</span>
+      </label>
+      <label>
+        <input required="" placeholder="" type="password" class="input" name="confirm_password"/>
+        <span>Confirm password</span>
+      </label>
+      <button class="submit" type="submit">Accedi</button>
+      <p class="signin">Sei già registrato ? <a href="login.html">Accedi</a></p>
+    </form>
+  </body>
+</html>

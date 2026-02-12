@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accesso</title>
+    <link rel="stylesheet" href="CSS/register.css">
+  </head>
+  <body>
+    <form class="form" action="PHP/login.php" method="POST">
+      <p class="title">Accesso</p>
+      <p class="message">Inserisci le tue credenziali per entrare.</p>
+
+      <label>
+        <input required="" placeholder="" type="email" class="input" name="email"/>
+        <span>Email</span>
+      </label>
+
+      <label>
+        <input required="" placeholder="" type="password" class="input" name="password"/>
+        <span>Password</span>
+      </label>
+
+      <button class="submit" type="submit" formaction="Loading/loading.html">Accedi</button>
+      <p class="signin">Non hai un account ? <a href="index.html">Registrati</a></p>
+    </form>
+  </body>
+</html>

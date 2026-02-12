@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Questionario Studente</title>
+    <link rel="stylesheet" href="quiz.css">
+  </head>
+  <body>
+    <form class="quiz-form" action="quiz.php" method="POST">
+      <p class="title">Questionario Studente</p>
+      <p class="message">Compila il questionario per completare la registrazione.</p>
+
+      <label>
+        <input required placeholder="" type="text" class="input" name="anno_scolastico" />
+        <span>Anno scolastico (es. 2024/2025)</span>
+      </label>
+
+      <label>
+        <input required placeholder="" type="text" class="input" name="residenza" />
+        <span>Residenza</span>
+      </label>
+
+      <div class="radio-input">
+        <div class="info">
+          <span class="question">Hai fatto o farai l’Erasmus?</span>
+          <span class="steps">1/4</span>
+        </div>
+        <input type="radio" id="erasmus-si" name="erasmus" value="si" required>
+        <label for="erasmus-si">Sì</label>
+        <input type="radio" id="erasmus-no" name="erasmus" value="no">
+        <label for="erasmus-no">No</label>
+      </div>
+
+      <div class="radio-input">
+        <div class="info">
+          <span class="question">Sei ripetente del 3° anno?</span>
+          <span class="steps">2/4</span>
+        </div>
+        <input type="radio" id="ripetente-si" name="ripetente_terzo" value="si" required>
+        <label for="ripetente-si">Sì</label>
+        <input type="radio" id="ripetente-no" name="ripetente_terzo" value="no">
+        <label for="ripetente-no">No</label>
+      </div>
+
+      <div class="radio-input">
+        <div class="info">
+          <span class="question">Hai già un’azienda?</span>
+          <span class="steps">3/4</span>
+        </div>
+        <input type="radio" id="azienda-si" name="ha_azienda" value="si" required>
+        <label for="azienda-si">Sì</label>
+        <input type="radio" id="azienda-no" name="ha_azienda" value="no">
+        <label for="azienda-no">No</label>
+      </div>
+
+      <!-- Se SÌ -->
+      <div class="section" id="azienda-si-section">
+        <p class="section-title">Se hai un’azienda</p>
+
+        <label>
+          <input placeholder="" type="text" class="input" name="azienda_nome" />
+          <span>Nome azienda</span>
+        </label>
+
+        <label>
+          <input placeholder="" type="text" class="input" name="azienda_sede" />
+          <span>Sede operativa</span>
+        </label>
+
+        <div class="flex">
+          <label>
+            <input placeholder="" type="text" class="input" name="mattina_da" />
+            <span>Mattina da</span>
+          </label>
+          <label>
+            <input placeholder="" type="text" class="input" name="mattina_a" />
+            <span>Mattina a</span>
+          </label>
+        </div>
+
+        <div class="flex">
+          <label>
+            <input placeholder="" type="text" class="input" name="pomeriggio_da" />
+            <span>Pomeriggio da</span>
+          </label>
+          <label>
+            <input placeholder="" type="text" class="input" name="pomeriggio_a" />
+            <span>Pomeriggio a</span>
+          </label>
+        </div>
+
+        <div class="flex">
+          <label>
+            <input placeholder="" type="text" class="input" name="azienda_contatto_nome" />
+            <span>Contatto nome</span>
+          </label>
+          <label>
+            <input placeholder="" type="text" class="input" name="azienda_contatto_cognome" />
+            <span>Contatto cognome</span>
+          </label>
+        </div>
+
+        <label>
+          <input placeholder="" type="email" class="input" name="azienda_contatto_email" />
+          <span>Contatto email (opzionale)</span>
+        </label>
+
+        <label>
+          <input placeholder="" type="text" class="input" name="azienda_contatto_telefono" />
+          <span>Contatto telefono (opzionale)</span>
+        </label>
+      </div>
+
+      <!-- Se NO -->
+      <div class="section" id="azienda-no-section">
+        <p class="section-title">Se non hai un’azienda</p>
+        <div class="radio-input">
+          <div class="info">
+            <span class="question">Preferenze</span>
+            <span class="steps">4/4</span>
+          </div>
+          <input type="radio" id="pref-hw" name="preferenza" value="hw">
+          <label for="pref-hw">Hardware</label>
+          <input type="radio" id="pref-sw" name="preferenza" value="sw">
+          <label for="pref-sw">Software</label>
+          <input type="radio" id="pref-nc" name="preferenza" value="nc">
+          <label for="pref-nc">Non cambia</label>
+        </div>
+      </div>
+
+      <button class="submit" type="submit">Invia questionario</button>
+    </form>
+
+    <script>
+      const si = document.getElementById("azienda-si");
+      const no = document.getElementById("azienda-no");
+      const siSection = document.getElementById("azienda-si-section");
+      const noSection = document.getElementById("azienda-no-section");
+
+      function toggleSections() {
+        if (si.checked) {
+          siSection.style.display = "block";
+          noSection.style.display = "none";
+        } else if (no.checked) {
+          siSection.style.display = "none";
+          noSection.style.display = "block";
+        } else {
+          siSection.style.display = "none";
+          noSection.style.display = "none";
+        }
+      }
+
+      si.addEventListener("change", toggleSections);
+      no.addEventListener("change", toggleSections);
+      toggleSections();
+    </script>
+  </body>
+</html>
